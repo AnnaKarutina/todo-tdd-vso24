@@ -16,9 +16,23 @@ const getTodos = async (req, res, next) => {
     } catch (error) {
         next(error)
     }
+}  
+
+const getTodoById = async (req, res, next) => {
+    try {
+        const todo = await TodoModel.findById(req.params.todoId)
+        if (todo) {
+            res.status(200).json(todo)
+        } else {
+            res.status(404).json({ message: "Todo not found" })
+        }
+    } catch (error) {
+        next(error)
+    }
 }   
 
 module.exports = {
     createTodo,
-    getTodos
+    getTodos,
+    getTodoById
 } 
