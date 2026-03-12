@@ -6,6 +6,11 @@ const endpointUrl = "/todos/";
 
 let firstTodo, newTodoId
 
+const testData = { 
+  title: "Make integration test for PUT", 
+  done: true 
+};
+
 const notExistingTodoId = "65ae6744d170d265d496275f"
 
 describe(endpointUrl, () => {
@@ -49,4 +54,19 @@ describe(endpointUrl, () => {
       .get(endpointUrl + notExistingTodoId);
     expect(response.statusCode).toBe(404);
   });
+  it("PUT " + endpointUrl, async () => {
+    const res = await request(app)
+      .put(endpointUrl + newTodoId)
+      .send(testData);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.title).toBe(testData.title);
+    expect(res.body.done).toBe(testData.done);
+  });
+  it("should return 404 on PUT " + endpointUrl, async () => {
+    const res = await request(app)
+      .put(endpointUrl + notExistingTodoId)
+      .send(testData);
+    expect(res.statusCode).toBe(404);
+  });
+
 }) 
