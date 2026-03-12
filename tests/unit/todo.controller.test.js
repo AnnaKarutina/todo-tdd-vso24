@@ -14,6 +14,10 @@ beforeEach(() => {
 })
 
 describe('TodoController.createTodo', () => {
+    beforeEach(() => {
+        req.body = newTodo
+    })
+
     it('should have a createTodo function', () => {
         expect(typeof TodoController.createTodo).toBe('function')
     })
@@ -31,5 +35,11 @@ describe('TodoController.createTodo', () => {
         TodoModel.create.mockReturnValue(newTodo)
         await TodoController.createTodo(req, res, next)
         expect(res._getJSONData()).toStrictEqual(newTodo)
+    })
+    it("should handle errors", async () => {
+        const errorMessage = { message: "Done property missing" };
+        TodoModel.create.mockRejectedValue(errorMessage)
+        await TodoController.createTodo(req, res, next)
+        expect(next).toHaveBeenCalledWith(errorMessage)
     })
 })
